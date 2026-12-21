@@ -21,8 +21,12 @@ while True:
 
     elif choice == "3":
         del_task = input("Введи название задачи для удаления: ")
-        tasks.remove(del_task)
-        print("Задача удалена")
+        if del_task in tasks:
+            tasks.remove(del_task)
+            print("Задача удалена")
+
+        else:  
+            print("Такой задачи нет в списке")     
 
     elif choice == "0":
         print("Выход")
