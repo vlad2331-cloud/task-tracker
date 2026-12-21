@@ -1,4 +1,12 @@
-tasks = []
+import json
+try:
+    # Пытаемся открыть и прочитать файл
+    with open("tasks.json", "r", encoding="utf-8") as file:
+        tasks = json.load(file)
+except FileNotFoundError:
+    # Если файла ещё нет — просто создаём пустой список, как раньше
+    tasks = []
+
 while True:
     print("\n1 - Показать задачи")
     print("2 - Добавить задачи")
@@ -17,12 +25,17 @@ while True:
     elif choice == "2":
         task = input("Введи новую задачу: ")
         tasks.append(task)
+        with open("tasks.json", "w", encoding="utf-8") as file:
+            json.dump(tasks, file, ensure_ascii=False, indent=4)
+
         print("Задача добавлена")
 
     elif choice == "3":
         del_task = input("Введи название задачи для удаления: ")
         if del_task in tasks:
             tasks.remove(del_task)
+            with open("tasks.json", "w", encoding="utf-8") as file:
+                json.dump(tasks, file, ensure_ascii=False, indent=4)
             print("Задача удалена")
 
         else:  
